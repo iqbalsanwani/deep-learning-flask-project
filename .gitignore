@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+
+# Model files (besar)
+*.h5
+*.pt
+*.pkl
+
+# Uploads & results
+static/uploads/
+
+# OS
+.DS_Store

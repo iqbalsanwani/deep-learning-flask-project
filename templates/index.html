@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Tugas Deep Learning</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <h2>Tugas Mata Kuliah Deep Learning</h2>
+    <p>Muhammad Iqbal | 51422078 | 4IA08</p>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h3>Daftar Tugas</h3>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/calculator">Calculator Operator Logika</a></li>
+            <li><a href="/prediksi-kata">Prediksi Kata</a></li>
+            <li><a href="/prediksi-saham">Prediksi Harga Saham</a></li>
+            <li><a href="/object-detection">Pengenalan Object</a></li>
+        </ul>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+        <h3>{{ title }}</h3>
+
+        <!-- ================= CALCULATOR ================= -->
+        {% if title == 'Calculator Operator Logika' %}
+        <form method="POST" class="box">
+            <label>Angka A</label>
+<div class="radio-group">
+    <label><input type="radio" name="a" value="0" required> 0</label>
+    <label><input type="radio" name="a" value="1"> 1</label>
+</div>
+
+<label>Angka B</label>
+<div class="radio-group">
+    <label><input type="radio" name="b" value="0" required> 0</label>
+    <label><input type="radio" name="b" value="1"> 1</label>
+</div>
+
+
+            <label>Operator Logika</label>
+            <select name="operator" required>
+                <option value="">-- Pilih Operator --</option>
+                <option value="and">AND</option>
+                <option value="or">OR</option>
+                <option value="gt">A &gt; B</option>
+                <option value="lt">A &lt; B</option>
+                <option value="eq">A == B</option>
+            </select>
+
+            <button type="submit">Proses</button>
+        </form>
+
+        {% if result is not none %}
+        <div class="box">
+            <strong>Hasil:</strong> {{ result }}
+        </div>
+        {% endif %}
+
+        <!-- ================= PREDIKSI KATA ================= -->
+        {% elif title == 'Prediksi Kata' %}
+        <form method="POST" class="box">
+            <label>Masukkan Kalimat</label>
+            <input type="text" name="kalimat" placeholder="contoh: saya sedang belajar" required>
+            <button type="submit">Prediksi</button>
+        </form>
+
+        {% if prediction %}
+        <div class="box">
+            <strong>Kata Berikutnya:</strong> {{ prediction }}
+        </div>
+        {% endif %}
+
+        <!-- ================= HALAMAN LAIN ================= -->
+        {% else %}
+        <div class="box">
+            <p>{{ content }}</p>
+        </div>
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
